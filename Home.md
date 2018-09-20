@@ -4,7 +4,7 @@ Snap & translate text in images
 
 # Short Description
 
-Build a hybrid mobile app that can capture an image, recognize and translate text using Tesseract OCR & Watson Language Translator
+Build a cognitive moderator chatbot for anger detection, natural language understanding and explicit images removal 
 
 # Offering Type
 
@@ -12,15 +12,15 @@ AI
 
 # Introduction
 
-Built for developers who are looking to recognize text from images and translate it, this pattern shows how to capture an image, extract and translate text using Tesseract OCR & Watson Language Translator.
+Build a microservice that will monitor messages and images. This monitoring can be used into a chat room like Slack, or a website that allows reviews. It will be able to remove for example explicit images or sentences
 
 # Author
 
-By Riya Mary Roy and Sanjeev Ghimire
+By Sanjeev Ghimire
 
 # Code
 
-https://github.com/IBM/snap-and-translate
+https://github.com/IBM/cognitive-moderator-service
 
 # Demo
 
@@ -32,43 +32,43 @@ TODO
 
 # Overview
 
-In this Code Pattern, we will create a hybrid mobile app using Apache Cordova and Node.js server application running on IBM Cloud Kubernetes service that uses Tesseract OCR to recognize text in images, Watson Language Translator to translate the recognized text and Watson Natural Language Understanding to extract emotion,sentiment from the text. This mobile app translates the recognized text from the images captured or uploaded from the photo album.
+In this code pattern, we will create a chatbot using IBM functions and Watson services. The chatbot flow will be enhanced by using Visual Recognition and Natural Language Understanding to identify and remove explicit images and or detect anger and ugly messages
 
-When the reader has completed this Code Pattern, they will understand how to:
+When the reader has completed this journey, they will understand how to:
+* Create a chatbot that integrates with Slack via IBM Functions
+* Use Watson Visual Recognition to detect explicit images (in beta)
+* Use Watson Natural Understanding to detect emotions in a conversation
+* Identify entities with Watson Natural Language Understanding
 
-* Use the Cordova mobile framework to build and deploy mobile app.
-* Create Node.js apps that capture, recognize and translate text using Watson services.
-* Deploy Tesseract OCR on IBM Cloud Kubernetes service to recognize text and bind Watson service to cluster.
-* Translate recognized text using Watson Language Translator.
-* Extract sentiment, emotion from the text using Watson Natural Language Understanding.
 
 # Flow
 
-![Architecture diagram](https://raw.githubusercontent.com/IBM/snap-and-translate/master/doc/source/images/architecture.png)
+![Architecture diagram](https://raw.githubusercontent.com/IBM/cognitive-moderator-service/master/doc/source/images/architecture.png)
 
-1. The user interacts with the mobile app and captures an image or selects an image from the photo album.
-2. The image is passed to the Node.js server application that is running on IBM Cloud Kubernetes service which uses Tesseract OCR to recognize text in an image.
-3. Node.js app uses Watson language translator service to translate the recognized text and Watson Natural Language Understanding to return the sentiment & emotion of the translated text.
-4. Recognized text, translated language, sentiment and emotion result is returned to the mobile app for display.
+1. The user interacts from the Slack app and either sends a text or uploads an image.
+2. The text or image that is used in the Slack for conversation is then passed to an IBM function API by a bot. 
+3. The API is a call to an IBM Function that categorizes the text or images based on the response of Watson Visual Recognition or Watson Natural Language Processing.
+4. Watson Visual Recognition categorizes the uploaded image using default and explicit classifier.
+5. Watson Natural Language Processing categorizes the text, if text is send as part of slack communication.
+6. IBM function then gets the response and if the text is not polite, a message is sent by the bot to the Slack user to be more polite using [Slack post message API](https://api.slack.com/methods/chat.postMessage). If the image used is explicit, the image will be deleted by the IBM function using [Slack files delete API](https://api.slack.com/methods/files.delete).
 
 # Included components
 
-* [IBM Cloud Container Service](https://console.bluemix.net/docs/containers/container_index.html): IBM Bluemix Container Service manages highly available apps inside Docker containers and Kubernetes clusters on the IBM Cloud.
-* [Watson Language Translator](https://www.ibm.com/watson/services/language-translator/): IBM Watson Language Translator is a service that enables you to dynamically translate news, patents or conversational documents.
-* [Watson Natural Language Understanding](https://www.ibm.com/watson/developercloud/natural-language-understanding.html): An IBM Cloud service that can analyze text to extract meta-data from content such as concepts, entities, keywords, categories, sentiment, emotion, relations, semantic roles, using natural language understanding.
+* [IBM Functions](https://console.bluemix.net/openwhisk/): IBM Cloud Functions (based on Apache OpenWhisk) is a Function-as-a-Service (FaaS) platform which executes functions in response to incoming events and costs nothing when not in use.
+* [IBM Watson Visual Recognition](https://www.ibm.com/watson/services/visual-recognition/): Quickly and accurately tag, classify and train visual content using machine learning.
+* [IBM Watson Natural Language Understanding](https://www.ibm.com/watson/developercloud/natural-language-understanding.html): Analyze text to extract meta-data from content such as concepts, entities, keywords, categories, sentiment, emotion, relations, semantic roles, using natural language understanding.
 
 # Featured technologies
 
-* [Apache Cordova](https://cordova.apache.org/): An an open-source mobile development framework to build hybrid mobile apps.
-* [Node.js](https://nodejs.org/): An open-source JavaScript run-time environment for executing server-side JavaScript code.
-* [Tesseract OCR](https://github.com/tesseract-ocr/): An open-source Optical Character Recognition(OCR) engine.
+* [Slack Apps](https://api.slack.com/slack-apps) Customize functionality for your own workspace or build a beautiful bot to share with the world.
+* [Slack Bots](https://api.slack.com/bot-users) Enable conversations between users and apps in Slack by building bots.
 
 # Blog
 
-https://developer.ibm.com/announcements/snap-translate-using-tesseract-ocr-watson-language-translator/
+TODO
 
 # Links
 
+* [IBM Cloud Functions](https://console.bluemix.net/docs/openwhisk/index.html#getting-started-with-cloud-functions) - Getting started with IBM Cloud functions
 * [Watson Node.js SDK](https://github.com/watson-developer-cloud/node-sdk): Visit the Node.js library to access IBM Watson services.
-* [Create Kubernetes cluster](https://console.bluemix.net/docs/containers/cs_tutorials.html#objectives): Tutorial- Creating Kubernetes Cluster and adding Watson service to the cluster.
 * [Sample Node.js application for Language Translator](https://github.com/watson-developer-cloud/language-translator-nodejs): Sample Node.JS application for Watson Language Translator service
