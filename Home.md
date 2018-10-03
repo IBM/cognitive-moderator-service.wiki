@@ -1,6 +1,6 @@
 # Short Name
 
-Snap & translate text in images
+Cognitive moderator chatbot
 
 # Short Description
 
