@@ -24,11 +24,11 @@ https://github.com/IBM/cognitive-moderator-service
 
 # Demo
 
-N/A
+https://youtu.be/z91RYXgU9CI
 
 # Video
 
-TODO
+https://youtu.be/9c7NuamK8JA
 
 # Overview
 
