@@ -16,7 +16,7 @@ Build a microservice that will monitor messages and images. This monitoring can 
 
 # Author
 
-By Sanjeev Ghimire
+By Pino Ciano and Sanjeev Ghimire
 
 # Code
 
